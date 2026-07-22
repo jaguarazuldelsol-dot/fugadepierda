@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Fuga de Piedra — Runner Original</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Contenedor principal del juego -->
+  <div id="game-container">
+
+    <!-- Lienzo principal donde se dibuja todo el juego -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD (interfaz durante la partida) -->
+    <div id="hud" class="hidden">
+      <div id="hud-score">Puntos: <span id="scoreValue">0</span></div>
+      <div id="hud-coins">🪙 <span id="coinsValue">0</span></div>
+      <div id="hud-best">Récord: <span id="bestValue">0</span></div>
+      <div id="powerup-indicators"></div>
+      <button id="pauseBtn" class="icon-btn" aria-label="Pausa">II</button>
+    </div>
+
+    <!-- Pantalla de Menú Principal -->
+    <div id="menu-screen" class="screen">
+      <h1 class="game-title">FUGA DE <span>PIEDRA</span></h1>
+      <p class="subtitle">Corre. Salta. Desliza. Sobrevive al Coloso.</p>
+      <button id="startBtn" class="main-btn">JUGAR</button>
+      <button id="howtoBtn" class="secondary-btn">Cómo Jugar</button>
+      <div class="best-score-menu">Mejor puntuación: <span id="menuBest">0</span></div>
+    </div>
+
+    <!-- Pantalla de Instrucciones -->
+    <div id="howto-screen" class="screen hidden">
+      <h2>Controles</h2>
+      <ul class="howto-list">
+        <li>⬆ / W / Espacio / Toque arriba: <b>Saltar</b> (dos veces = doble salto)</li>
+        <li>⬇ / S / Toque abajo: <b>Deslizarse</b></li>
+        <li>Esquiva barriles, rocas, troncos, trampas y huecos</li>
+        <li>Recolecta monedas y potenciadores</li>
+        <li>¡El Coloso de Piedra nunca deja de perseguirte!</li>
+      </ul>
+      <button id="backFromHowto" class="main-btn">Volver</button>
+    </div>
+
+    <!-- Pantalla de Pausa -->
+    <div id="pause-screen" class="screen hidden">
+      <h2>Pausa</h2>
+      <button id="resumeBtn" class="main-btn">Continuar</button>
+      <button id="restartFromPauseBtn" class="secondary-btn">Reiniciar</button>
+      <button id="menuFromPauseBtn" class="secondary-btn">Menú Principal</button>
+    </div>
+
+    <!-- Pantalla de Fin de Juego -->
+    <div id="gameover-screen" class="screen hidden">
+      <h2 id="gameoverTitle">¡Atrapado!</h2>
+      <div class="final-stats">
+        <p>Puntuación: <span id="finalScore">0</span></p>
+        <p>Monedas: <span id="finalCoins">0</span></p>
+        <p id="newRecordTag" class="hidden">¡Nuevo récord!</p>
+        <p>Récord: <span id="finalBest">0</span></p>
+      </div>
+      <button id="retryBtn" class="main-btn">Reintentar</button>
+      <button id="menuFromGameoverBtn" class="secondary-btn">Menú Principal</button>
+    </div>
+
+    <!-- Controles táctiles para móviles -->
+    <div id="touch-controls" class="hidden">
+      <button id="touchJump" class="touch-btn" aria-label="Saltar">⬆</button>
+      <button id="touchSlide" class="touch-btn" aria-label="Deslizar">⬇</button>
+    </div>
+
+  </div>
+
+  <!-- Scripts en orden de dependencia -->
+  <script src="audio.js"></script>
+  <script src="player.js"></script>
+  <script src="obstacles.js"></script>
+  <script src="powerups.js"></script>
+  <script src="ui.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
